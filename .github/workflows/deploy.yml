@@ -1,0 +1,36 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main  # Запускать этот workflow при пуше в ветку main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout 🛎️
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js environment
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18' # Выберите подходящую версию Node.js
+
+    - name: Install dependencies 📦
+      run: npm install
+
+    - name: Build project 🏗️
+      run: npm run build # Запускает скрипт сборки, который создает папку build/
+
+    - name: Deploy to GitHub Pages 🚀
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./build # Папка, которую нужно опубликовать (имя папки может отличаться, проверьте ваш npm run build)
+        # Если ваш сайт будет размещен по адресу https://user.github.io/repo-name/,
+        # возможно, потребуется раскомментировать эту строку:
+        # publish_branch: gh-pages # Опубликовать в ветке gh-pages
+
+    - name: Check Deployment URL
+      run: echo "Deployment complete. Check GitHub Pages settings for URL."
